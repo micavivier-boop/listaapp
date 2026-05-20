@@ -182,15 +182,6 @@ export default function Home() {
                         </p>
                       )}
                     </button>
-
-                    <div className="flex justify-end mt-3">
-                      <button
-                        onClick={() => deleteSong(song.id)}
-                        className="text-sm px-3 py-1 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors"
-                      >
-                        Eliminar
-                      </button>
-                    </div>
                   </div>
                 </li>
               ))}
