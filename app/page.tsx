@@ -1,0 +1,216 @@
+"use client"
+
+import { useState } from "react"
+import { Search, Plus, ListMusic, Music } from "lucide-react"
+import { useSongs } from "@/hooks/use-songs"
+import { SearchModal } from "@/components/search-modal"
+import { AddSongModal } from "@/components/add-song-modal"
+import { SongView } from "@/components/song-view"
+import { SetlistsView } from "@/components/setlists-view"
+import { ChordsView } from "@/components/chords-view"
+import type { Song } from "@/lib/types"
+
+type View = "home" | "song" | "setlists" | "chords"
+
+export default function Home() {
+  const {
+    songs,
+    setlists,
+    isLoading,
+    addSong,
+    deleteSong,
+    updateSong,
+    createSetlist,
+    deleteSetlist,
+    addSongToSetlist,
+    removeSongFromSetlist,
+    reorderSongsInSetlist,
+  } = useSongs()
+
+  const [view, setView] = useState<View>("home")
+  const [selectedSong, setSelectedSong] = useState<Song | null>(null)
+  const [showSearch, setShowSearch] = useState(false)
+  const [showAddSong, setShowAddSong] = useState(false)
+
+  const handleSelectSong = (song: Song) => {
+    setSelectedSong(song)
+    setView("song")
+  }
+
+  const handleUpdateChords = (id: string, chords: string) => {
+    updateSong(id, { chords })
+    // Update selectedSong with new chords
+    if (selectedSong && selectedSong.id === id) {
+      setSelectedSong({ ...selectedSong, chords })
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <Music className="w-12 h-12 text-primary animate-pulse" />
+          <p className="text-muted-foreground">Cargando himnario...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (view === "chords" && selectedSong) {
+    return (
+      <ChordsView
+        song={selectedSong}
+        onBack={() => setView("song")}
+        onUpdateChords={handleUpdateChords}
+      />
+    )
+  }
+
+  if (view === "song" && selectedSong) {
+    return (
+      <SongView
+        song={selectedSong}
+        onBack={() => {
+          setView("home")
+          setSelectedSong(null)
+        }}
+        onDelete={deleteSong}
+        onUpdate={updateSong}
+        setlists={setlists}
+        onAddToSetlist={addSongToSetlist}
+        onViewChords={() => setView("chords")}
+      />
+    )
+  }
+
+  if (view === "setlists") {
+    return (
+      <SetlistsView
+        setlists={setlists}
+        songs={songs}
+        onBack={() => setView("home")}
+        onCreate={createSetlist}
+        onDelete={deleteSetlist}
+        onSelectSong={handleSelectSong}
+        onRemoveSongFromSetlist={removeSongFromSetlist}
+        onAddSongToSetlist={addSongToSetlist}
+        onReorderSongs={reorderSongsInSetlist}
+        onUpdateSong={updateSong}
+        onDeleteSong={deleteSong}
+      />
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="bg-card border-b border-border">
+        <div className="max-w-2xl mx-auto px-4 py-6">
+          <div className="flex items-center justify-center gap-3">
+            <Music className="w-8 h-8 text-primary" />
+            <h1 className="text-2xl font-bold text-foreground">
+              Dios es Fiel
+            </h1>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-2xl mx-auto px-4 py-8">
+        <div className="flex justify-center gap-4 mb-10">
+          <button
+            onClick={() => setShowSearch(true)}
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+          >
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <Search className="w-6 h-6 text-primary" />
+            </div>
+            <span className="text-sm font-medium text-foreground">Buscar</span>
+          </button>
+
+          <button
+            onClick={() => setShowAddSong(true)}
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+          >
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <Plus className="w-6 h-6 text-primary" />
+            </div>
+            <span className="text-sm font-medium text-foreground">Agregar</span>
+          </button>
+
+          <button
+            onClick={() => setView("setlists")}
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+          >
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <ListMusic className="w-6 h-6 text-primary" />
+            </div>
+            <span className="text-sm font-medium text-foreground">Listas</span>
+          </button>
+        </div>
+
+        <section>
+          <h2 className="text-lg font-semibold text-foreground mb-4">
+            Todas las canciones
+          </h2>
+          {songs.length === 0 ? (
+            <div className="text-center py-12 bg-card rounded-xl border border-border">
+              <Music className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground mb-4">
+                No hay canciones guardadas
+              </p>
+              <button
+                onClick={() => setShowAddSong(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+              >
+                <Plus className="w-4 h-4" />
+                Agregar primera cancion
+              </button>
+            </div>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {songs.map((song) => (
+                <li key={song.id}>
+                  <div className="w-full p-4 bg-card rounded-xl border border-border hover:border-primary hover:shadow-sm transition-all">
+                    <button
+                      onClick={() => handleSelectSong(song)}
+                      className="w-full text-left"
+                    >
+                      <p className="font-medium text-foreground">{song.title}</p>
+
+                      {song.author && (
+                        <p className="text-sm text-muted-foreground">
+                          {song.author}
+                        </p>
+                      )}
+                    </button>
+
+                    <div className="flex justify-end mt-3">
+                      <button
+                        onClick={() => deleteSong(song.id)}
+                        className="text-sm px-3 py-1 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors"
+                      >
+                        Eliminar
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
+
+      <SearchModal
+        isOpen={showSearch}
+        onClose={() => setShowSearch(false)}
+        songs={songs}
+        onSelectSong={handleSelectSong}
+      />
+
+      <AddSongModal
+        isOpen={showAddSong}
+        onClose={() => setShowAddSong(false)}
+        onAdd={addSong}
+      />
+    </div>
+  )
+}
