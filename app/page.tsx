@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Search, Plus, ListMusic, Music } from "lucide-react"
 import { useSongs } from "@/hooks/use-songs"
 import { SearchModal } from "@/components/search-modal"
@@ -9,6 +9,7 @@ import { SongView } from "@/components/song-view"
 import { SetlistsView } from "@/components/setlists-view"
 import { ChordsView } from "@/components/chords-view"
 import type { Song } from "@/lib/types"
+
 
 type View = "home" | "song" | "setlists" | "chords"
 
@@ -31,6 +32,26 @@ export default function Home() {
   const [selectedSong, setSelectedSong] = useState<Song | null>(null)
   const [showSearch, setShowSearch] = useState(false)
   const [showAddSong, setShowAddSong] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 50)
+    }
+
+    window.addEventListener("scroll", handleScroll)
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    })
+  }
 
   const handleSelectSong = (song: Song) => {
     setSelectedSong(song)
@@ -202,6 +223,16 @@ export default function Home() {
         onClose={() => setShowAddSong(false)}
         onAdd={addSong}
       />
+
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 bg-primary text-white p-3 rounded-full shadow-lg hover:scale-110 transition-all"
+        >
+          ↑
+        </button>
+      )}
+
     </div>
   )
 }
