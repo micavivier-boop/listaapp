@@ -200,7 +200,10 @@ export function SongView({
             {song.author && (
               <p className="text-muted-foreground mb-8">{song.author}</p>
             )}
-            <div className="bg-card rounded-xl p-6 shadow-sm border border-border">
+            <div className="relative bg-card rounded-xl p-6 shadow-sm border border-border">
+
+
+
               <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed">
                 {song.lyrics}
               </pre>
@@ -208,6 +211,12 @@ export function SongView({
           </>
         )}
       </main>
+      <button
+        onClick={onBack}
+        className="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-xl hover:scale-110 transition-all z-50"
+      >
+        <ArrowLeft className="w-6 h-6" />
+      </button>
     </div>
   )
 }

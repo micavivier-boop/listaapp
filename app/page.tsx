@@ -29,6 +29,7 @@ export default function Home() {
   } = useSongs()
 
   const [view, setView] = useState<View>("home")
+  const [previousView, setPreviousView] = useState<View>("home")
   const [selectedSong, setSelectedSong] = useState<Song | null>(null)
   const [showSearch, setShowSearch] = useState(false)
   const [showAddSong, setShowAddSong] = useState(false)
@@ -54,9 +55,12 @@ export default function Home() {
   }
 
   const handleSelectSong = (song: Song) => {
+    setPreviousView(view)
     setSelectedSong(song)
     setView("song")
   }
+
+
 
   const handleUpdateChords = (id: string, chords: string) => {
     updateSong(id, { chords })
@@ -92,9 +96,11 @@ export default function Home() {
       <SongView
         song={selectedSong}
         onBack={() => {
-          setView("home")
+          setView(previousView)
           setSelectedSong(null)
         }}
+
+
         onDelete={deleteSong}
         onUpdate={updateSong}
         setlists={setlists}

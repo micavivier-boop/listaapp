@@ -505,6 +505,12 @@ export function SetlistsView({
             </>
           ) : (
             <>
+              <button
+                onClick={handleBackFromSong}
+                className="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-xl hover:scale-110 transition-all z-50"
+              >
+                <ArrowLeft className="w-6 h-6" />
+              </button>
               <h1 className="text-2xl font-bold text-foreground mb-2">
                 {viewingSong.song.title}
               </h1>
