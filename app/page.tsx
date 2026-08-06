@@ -144,7 +144,7 @@ export default function Home() {
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8">
-        <div className="flex justify-center gap-4 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           <button
             onClick={() => setShowSearch(true)}
             className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
