@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   Plus,
   Share2,
+  RefreshCw,
   Trash2,
   ChevronRight,
   ChevronLeft,
@@ -31,6 +32,7 @@ interface SetlistsViewProps {
   onReorderSongs: (setlistId: string, fromIndex: number, toIndex: number) => void
   onUpdateSong: (id: string, updates: Partial<Omit<Song, "id" | "createdAt">>) => void
   onDeleteSong: (id: string) => void
+  refreshData: () => Promise<void>
 }
 
 export function SetlistsView({
@@ -44,6 +46,7 @@ export function SetlistsView({
   onReorderSongs,
   onUpdateSong,
   onDeleteSong,
+  refreshData,
 }: SetlistsViewProps) {
   const [showCreateForm, setShowCreateForm] = useState(false)
   const [newName, setNewName] = useState("")
@@ -564,12 +567,22 @@ export function SetlistsView({
             <span>Volver</span>
           </button>
           <h1 className="font-semibold text-foreground">Listas de Culto</h1>
-          <button
-            onClick={() => setShowCreateForm(true)}
-            className="p-2 text-primary hover:bg-muted rounded-full transition-colors"
-          >
-            <Plus className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+  <button
+    onClick={refreshData}
+    className="p-2 text-primary hover:bg-muted rounded-full transition-colors"
+    title="Actualizar"
+  >
+    <RefreshCw className="w-5 h-5" />
+  </button>
+
+  <button
+    onClick={() => setShowCreateForm(true)}
+    className="p-2 text-primary hover:bg-muted rounded-full transition-colors"
+  >
+    <Plus className="w-5 h-5" />
+  </button>
+</div>
         </div>
       </header>
 

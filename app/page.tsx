@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Search, Plus, ListMusic, Music } from "lucide-react"
+import { Search, Plus, ListMusic, Music, RefreshCw } from "lucide-react"
 import { useSongs } from "@/hooks/use-songs"
 import { SearchModal } from "@/components/search-modal"
 import { AddSongModal } from "@/components/add-song-modal"
@@ -26,6 +26,7 @@ export default function Home() {
     addSongToSetlist,
     removeSongFromSetlist,
     reorderSongsInSetlist,
+    refreshData,
   } = useSongs()
 
   const [view, setView] = useState<View>("home")
@@ -124,6 +125,7 @@ export default function Home() {
         onReorderSongs={reorderSongsInSetlist}
         onUpdateSong={updateSong}
         onDeleteSong={deleteSong}
+        refreshData={refreshData}
       />
     )
   }
@@ -172,6 +174,19 @@ export default function Home() {
             </div>
             <span className="text-sm font-medium text-foreground">Listas</span>
           </button>
+
+          <button
+  onClick={refreshData}
+  className="flex flex-col items-center justify-center gap-3 p-6 bg-card border border-border rounded-2xl hover:bg-muted transition-colors"
+>
+  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+    <RefreshCw className="w-6 h-6 text-primary" />
+  </div>
+
+  <span className="text-sm font-medium">
+    Actualizar
+  </span>
+</button>
         </div>
 
         <section>

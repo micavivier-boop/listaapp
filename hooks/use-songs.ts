@@ -122,9 +122,7 @@ export function useSongs() {
     }
   }
 
-
-  useEffect(() => {
-    const fetchSongs = async () => {
+  const fetchSongs = async () => {
       const { data, error } = await supabase
         .from("canciones")
         .select("*")
@@ -147,6 +145,20 @@ export function useSongs() {
       setIsLoading(false)
     }
 
+    const refreshData = async () => {
+  setIsLoading(true)
+
+  await Promise.all([
+    fetchSongs(),
+    fetchSetlists()
+  ])
+
+  setIsLoading(false)
+}
+
+
+  useEffect(() => {
+    
     fetchSongs()
 
 
@@ -457,5 +469,6 @@ export function useSongs() {
     removeSongFromSetlist,
     reorderSongsInSetlist,
     getSongById,
+    refreshData,
   }
 }
