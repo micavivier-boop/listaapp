@@ -1,7 +1,17 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Search, Plus, ListMusic, Music, RefreshCw } from "lucide-react"
+import {
+  Search,
+  Plus,
+  ListMusic,
+  Music,
+  RefreshCw,
+  ArrowUpDown,
+  ArrowDownAZ,
+  ArrowUpAZ,
+  Clock3,
+} from "lucide-react"
 import { useSongs } from "@/hooks/use-songs"
 import { SearchModal } from "@/components/search-modal"
 import { AddSongModal } from "@/components/add-song-modal"
@@ -35,6 +45,8 @@ export default function Home() {
   const [showSearch, setShowSearch] = useState(false)
   const [showAddSong, setShowAddSong] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
+  const [sortBy, setSortBy] = useState<"recent" | "oldest" | "az" | "za">("recent")
+  const [showSortMenu, setShowSortMenu] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -130,6 +142,23 @@ export default function Home() {
     )
   }
 
+  const sortedSongs = [...songs].sort((a, b) => {
+  switch (sortBy) {
+    case "az":
+      return a.title.localeCompare(b.title)
+
+    case "za":
+      return b.title.localeCompare(a.title)
+
+    case "oldest":
+      return a.createdAt - b.createdAt
+
+    case "recent":
+    default:
+      return b.createdAt - a.createdAt
+  }
+})
+
   return (
     <div className="min-h-screen bg-background">
       <header className="bg-card border-b border-border">
@@ -190,9 +219,67 @@ export default function Home() {
         </div>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground mb-4">
-            Todas las canciones
-          </h2>
+  <div className="flex items-center justify-between mb-4 relative">
+    <h2 className="text-lg font-semibold text-foreground">
+      Todas las canciones
+    </h2>
+
+    <button
+  onClick={() => setShowSortMenu(!showSortMenu)}
+  className="p-2 rounded-lg hover:bg-muted transition-colors"
+  title="Ordenar"
+>
+  <ArrowUpDown className="w-5 h-5 text-primary" />
+</button>
+
+    {showSortMenu && (
+      <div className="absolute right-0 top-10 w-48 bg-card border border-border rounded-xl shadow-lg z-20 overflow-hidden">
+        <button
+  onClick={() => {
+    setSortBy("recent")
+    setShowSortMenu(false)
+  }}
+  className="w-full px-4 py-3 flex items-center gap-3 hover:bg-muted"
+>
+  <Clock3 className="w-4 h-4 text-primary" />
+  Más recientes
+</button>
+
+        <button
+  onClick={() => {
+    setSortBy("oldest")
+    setShowSortMenu(false)
+  }}
+  className="w-full px-4 py-3 flex items-center gap-3 hover:bg-muted"
+>
+  <Clock3 className="w-4 h-4 text-primary" />
+  Más antiguas
+</button>
+
+        <button
+  onClick={() => {
+    setSortBy("az")
+    setShowSortMenu(false)
+  }}
+  className="w-full px-4 py-3 flex items-center gap-3 hover:bg-muted"
+>
+  <ArrowDownAZ className="w-4 h-4 text-primary" />
+  A → Z
+</button>
+
+        <button
+  onClick={() => {
+    setSortBy("za")
+    setShowSortMenu(false)
+  }}
+  className="w-full px-4 py-3 flex items-center gap-3 hover:bg-muted"
+>
+  <ArrowUpAZ className="w-4 h-4 text-primary" />
+  Z → A
+</button>
+      </div>
+    )}
+  </div>
           {songs.length === 0 ? (
             <div className="text-center py-12 bg-card rounded-xl border border-border">
               <Music className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -209,7 +296,7 @@ export default function Home() {
             </div>
           ) : (
             <ul className="flex flex-col gap-2">
-              {songs.map((song) => (
+              {sortedSongs.map((song) => (
                 <li key={song.id}>
                   <div className="w-full p-4 bg-card rounded-xl border border-border hover:border-primary hover:shadow-sm transition-all">
                     <button

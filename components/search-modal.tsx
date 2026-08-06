@@ -4,6 +4,14 @@ import { useState } from "react"
 import { Search, X } from "lucide-react"
 import type { Song } from "@/lib/types"
 
+
+const normalizeText = (text: string) => {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+}
+
 interface SearchModalProps {
   isOpen: boolean
   onClose: () => void
@@ -22,13 +30,23 @@ export function SearchModal({
   if (!isOpen) return null
 
   const filteredSongs = query
-    ? songs.filter(
-        (song) =>
-          song.title.toLowerCase().includes(query.toLowerCase()) ||
-          song.author?.toLowerCase().includes(query.toLowerCase()) ||
-          song.lyrics.toLowerCase().includes(query.toLowerCase())
+  ? songs.filter((song) => {
+      const searchWords = normalizeText(query)
+        .split(" ")
+        .filter(Boolean)
+
+      const title = normalizeText(song.title)
+      const author = normalizeText(song.author || "")
+      const lyrics = normalizeText(song.lyrics)
+
+      return searchWords.every(
+        (word) =>
+          title.split(" ").some((w) => w.startsWith(word)) ||
+          author.split(" ").some((w) => w.startsWith(word)) ||
+          lyrics.includes(word)
       )
-    : songs
+    })
+  : songs
 
   return (
     <div className="fixed inset-0 bg-foreground/50 z-50 flex items-start justify-center pt-20">
