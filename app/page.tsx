@@ -147,7 +147,7 @@ export default function Home() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           <button
             onClick={() => setShowSearch(true)}
-            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-full"
           >
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
               <Search className="w-6 h-6 text-primary" />
@@ -157,7 +157,7 @@ export default function Home() {
 
           <button
             onClick={() => setShowAddSong(true)}
-            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-full"
           >
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
               <Plus className="w-6 h-6 text-primary" />
@@ -167,7 +167,7 @@ export default function Home() {
 
           <button
             onClick={() => setView("setlists")}
-            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-28"
+            className="flex flex-col items-center gap-2 p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all w-full"
           >
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
               <ListMusic className="w-6 h-6 text-primary" />
@@ -177,7 +177,7 @@ export default function Home() {
 
           <button
   onClick={refreshData}
-  className="flex flex-col items-center justify-center gap-3 p-6 bg-card border border-border rounded-2xl hover:bg-muted transition-colors"
+  className="flex flex-col items-center justify-center gap-3 p-6 bg-card border border-border rounded-xl hover:border-primary hover:shadow-md transition-all w-full"
 >
   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
     <RefreshCw className="w-6 h-6 text-primary" />
